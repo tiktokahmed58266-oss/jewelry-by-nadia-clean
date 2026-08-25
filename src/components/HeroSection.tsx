@@ -7,7 +7,8 @@ interface HeroSectionProps {
   onBridalClick?: () => void;
 }
 
-const HERO_SRC = '/assets/jewelry/hero-approved.jpeg';
+const HERO_DESKTOP_SRC = '/assets/jewelry/hero-approved.jpeg';
+const HERO_MOBILE_SRC = '/assets/jewelry/hero-mobile-approved.png';
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onShopClick,
@@ -19,16 +20,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       aria-label="Hero - The Signature Collection"
       className="hero-reference"
     >
-      {/* Exact uploaded bitmap. Never generated, redrawn, or substituted. */}
+      {/* Exact approved bitmaps: desktop and mobile */}
       <div className="hero-reference__media" aria-hidden="true">
-        <img
-          id="hero-jewelry-image"
-          src={HERO_SRC}
-          alt=""
-          loading="eager"
-          fetchPriority="high"
-          decoding="sync"
-        />
+        <picture>
+          <source media="(max-width: 640px)" srcSet={HERO_MOBILE_SRC} />
+          <img
+            id="hero-jewelry-image"
+            src={HERO_DESKTOP_SRC}
+            alt="Jewelry By Nadia Luxury Choker"
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
+          />
+        </picture>
       </div>
 
       {/* Left-side readability gradient; image itself is untouched. */}
@@ -48,11 +52,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           <h1 className="hero-reference__title">
-            Jewelry Made for
-            <br />
-            Your Most Beautiful
-            <br />
-            Moments
+            <span className="sm:hidden">
+              Jewelry Made
+              <br />
+              for Your Most
+              <br />
+              Beautiful
+              <br />
+              Moments
+            </span>
+            <span className="hidden sm:inline">
+              Jewelry Made for
+              <br />
+              Your Most Beautiful
+              <br />
+              Moments
+            </span>
           </h1>
 
           <div className="hero-reference__ornament" aria-hidden="true">

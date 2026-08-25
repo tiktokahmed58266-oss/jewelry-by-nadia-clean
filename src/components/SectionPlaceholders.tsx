@@ -23,22 +23,49 @@ export const SectionPlaceholders: React.FC = () => {
 
         {/* Structural placeholder grid with 6 categories */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-          {['Bridal Sets', 'Chokers', 'Necklaces', 'Earrings', 'Pearl Collections', 'Festive Jewelry'].map((cat) => (
-            <div
-              key={cat}
-              className="group p-4 sm:p-5 rounded-none bg-[#0c0c0c] border border-[#c5a059]/10 hover:border-[#c5a059]/40 transition-all flex flex-col items-center justify-center min-h-[160px] text-center"
-            >
-              <div className="w-9 h-9 rounded-full bg-[#151515] border border-[#c5a059]/20 flex items-center justify-center mb-3 text-[#c5a059] group-hover:scale-110 transition-transform">
-                <Sparkles className="w-4 h-4" />
+          {['Bridal Sets', 'Chokers', 'Necklaces', 'Earrings', 'Pearl Collections', 'Festive Jewelry'].map((cat) => {
+            if (cat === 'Bridal Sets') {
+              return (
+                <div
+                  key={cat}
+                  className="group p-3 sm:p-4 rounded-none bg-[#0c0c0c] border border-[#c5a059]/30 hover:border-[#c5a059]/60 transition-all flex flex-col items-center justify-between min-h-[160px] text-center overflow-hidden cursor-pointer"
+                >
+                  <div className="category-image-frame mb-2.5">
+                    <img
+                      src="/assets/jewelry/categories/01-bridal-sets.png"
+                      alt="Bridal Sets"
+                      className="category-image group-hover:scale-105 transition-transform duration-500"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <div>
+                    <span className="text-[10px] sm:text-[11px] font-sans tracking-[0.2em] uppercase text-[#f9f6f0] font-medium block">
+                      {cat}
+                    </span>
+                    <span className="text-[9px] text-[#c5a059] mt-1 uppercase tracking-widest block font-medium">
+                      View Pieces
+                    </span>
+                  </div>
+                </div>
+              );
+            }
+            return (
+              <div
+                key={cat}
+                className="group p-4 sm:p-5 rounded-none bg-[#0c0c0c] border border-[#c5a059]/10 hover:border-[#c5a059]/40 transition-all flex flex-col items-center justify-center min-h-[160px] text-center"
+              >
+                <div className="w-9 h-9 rounded-full bg-[#151515] border border-[#c5a059]/20 flex items-center justify-center mb-3 text-[#c5a059] group-hover:scale-110 transition-transform">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <span className="text-[10px] sm:text-[11px] font-sans tracking-[0.2em] uppercase text-[#f9f6f0] font-medium">
+                  {cat}
+                </span>
+                <span className="text-[9px] text-[#f9f6f0]/40 mt-1 uppercase tracking-widest">
+                  Awaiting Assets
+                </span>
               </div>
-              <span className="text-[10px] sm:text-[11px] font-sans tracking-[0.2em] uppercase text-[#f9f6f0] font-medium">
-                {cat}
-              </span>
-              <span className="text-[9px] text-[#f9f6f0]/40 mt-1 uppercase tracking-widest">
-                Awaiting Assets
-              </span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
